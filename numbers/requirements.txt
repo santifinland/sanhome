@@ -2,4 +2,7 @@ numpy
 shapely
 trimesh
 manifold3d
+networkx
+scipy
 matplotlib
+pytest
