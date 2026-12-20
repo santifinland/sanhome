@@ -1,6 +1,6 @@
 # Guion de impresión: números y símbolos magnéticos (v4, trazo único)
 
-Para la sesión con la Bambu Lab. Claude prepara Bambu Studio y Santi pulsa Imprimir y mete los imanes.
+Para la sesión con la Bambu Lab. Con Bambu Studio ya preparado, Santi pulsa Imprimir y mete los imanes.
 
 ## Piezas
 

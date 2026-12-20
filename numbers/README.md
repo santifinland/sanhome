@@ -3,9 +3,7 @@
 3D-printed magnetic pieces for the fridge: digits 0–9 and the symbols + − × ÷ =, for a child to play with
 basic maths.
 
-Origin: claude.ai conversation "Números magnéticos para mi hijo"
-(https://claude.ai/share/0d332323-ca47-45c6-adfc-12aa7c6e8a6c), which produced v1–v3 (hand-drawn 1, +
-and =). v4 redraws every piece with one homogeneous criterion.
+v1–v3 had a hand-drawn 1, + and =. v4 redraws every piece with one homogeneous criterion.
 
 ## Pieces
 
