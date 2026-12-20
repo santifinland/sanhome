@@ -1,0 +1,22 @@
+import { PNG_MIME } from "../domain/constants";
+
+/**
+ * Phones get the system share sheet (on iOS it offers «Guardar imagen» into Photos);
+ * desktops get a normal download.
+ */
+export const saveDrawing = async (png: Blob, fileName: string): Promise<void> => {
+  const file = new File([png], fileName, { type: PNG_MIME });
+  if (navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] });
+      return;
+    } catch (error) {
+      // The user closing the share sheet is not a failure; anything else falls back to a download.
+      if (error instanceof DOMException && error.name === "AbortError") return;
+    }
+  }
+  const url = URL.createObjectURL(file);
+  const link = Object.assign(document.createElement("a"), { href: url, download: fileName });
+  link.click();
+  URL.revokeObjectURL(url);
+};
