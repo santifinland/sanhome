@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { DEFAULT_SETTINGS } from "../domain/constants";
+import { saveFile } from "../../../shared/saveFile";
+import { DEFAULT_SETTINGS, PNG_MIME } from "../domain/constants";
 import type { FurnitureSelection, LineSettings } from "../domain/types";
 import { drawingFileName, looksLikeHeic, photoName } from "../photo/photoName";
 import { samplePhoto } from "../photo/samplePhoto";
 import { ControlsPanel } from "./ControlsPanel";
 import { DrawingSheet } from "./DrawingSheet";
 import styles from "./LineArtTool.module.css";
-import { saveDrawing } from "./saveDrawing";
 import { SelectionView } from "./SelectionView";
 import { MODE_LABELS, STYLE_LABELS, TEXTS } from "./texts";
 import { useLineTracer, type TracerState } from "./useLineTracer";
@@ -95,7 +95,7 @@ export function LineArtTool() {
           }}
           onPickFile={choosePhoto}
           canSave={drawing !== undefined}
-          onSave={() => drawing && void saveDrawing(drawing.png, drawingFileName(photo?.name ?? TEXTS.fallbackName))}
+          onSave={() => drawing && void saveFile(drawing.png, drawingFileName(photo?.name ?? TEXTS.fallbackName), PNG_MIME)}
           message={statusMessage(state, photo)}
         />
       </div>

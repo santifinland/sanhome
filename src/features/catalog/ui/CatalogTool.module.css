@@ -1,0 +1,121 @@
+/* Same sheet-and-panel layout as the photo tool: the elevation on white paper, options in a column on the right. */
+
+.page {
+  padding: clamp(20px, 3.5vw, 48px) max(4vw, 14px);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: clamp(30px, 4.6vw, 46px);
+  line-height: 1.05;
+  margin: 0 0 6px;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.subtitle {
+  color: var(--mute);
+  margin: 0 0 22px;
+  max-width: 62ch;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sheet {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 14px;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+}
+
+.heading {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.field select {
+  min-height: 44px;
+  font: 500 15px var(--font-body);
+  padding: 0 10px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.modules {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  min-height: 32px;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.row > * {
+  flex: 1 1 120px;
+}
+
+.button {
+  min-height: 46px;
+  padding: 0 16px;
+  font: 600 15px var(--font-body);
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mute);
+}

@@ -1,11 +1,9 @@
-import { PNG_MIME } from "../domain/constants";
-
 /**
- * Phones get the system share sheet (on iOS it offers «Guardar imagen» into Photos);
- * desktops get a normal download.
+ * Phones get the system share sheet (on iOS it offers «Guardar imagen» into Photos for images);
+ * desktops, and files the share sheet refuses, get a normal download.
  */
-export const saveDrawing = async (png: Blob, fileName: string): Promise<void> => {
-  const file = new File([png], fileName, { type: PNG_MIME });
+export const saveFile = async (content: Blob, fileName: string, mime: string): Promise<void> => {
+  const file = new File([content], fileName, { type: mime });
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file] });
