@@ -3,6 +3,8 @@ import type { EdgeMask, GrayImage } from "../types";
 import type { Axis, AxisRun } from "./types";
 
 const DEG_TO_RAD = Math.PI / 180;
+/** Distance between neighbouring pixels of a line. */
+const ADJACENT_PX = 1;
 
 /**
  * Runs of edge pixels along each row (horizontal) or column (vertical) of an upright image, counting only pixels whose
@@ -16,7 +18,8 @@ export const axisRuns = (edges: EdgeMask, image: GrayImage, region: EdgeMask, ax
   const g = image.pixels;
   const along = horizontal ? w : h;
   const across = horizontal ? h : w;
-  const gap = ELEVATION.runGapPx * scale;
+  // Neighbouring pixels are 1 px apart: on small images the scaled gap drops below that and would break every run.
+  const gap = Math.max(ADJACENT_PX, ELEVATION.runGapPx * scale);
   const minLength = ELEVATION.runMinPx * scale;
   const runs: AxisRun[] = [];
   for (let c = 1; c < across - 1; c++) {

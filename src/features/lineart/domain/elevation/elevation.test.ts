@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { wholePhoto } from "../maskOps";
 import type { EdgeMask, GrayImage } from "../types";
+import { axisRuns } from "./axisRuns";
 import { drawElevation } from "./drawElevation";
 import { fitSlopeField, rectify } from "./perspective";
 import { groupBars, profilePeaks } from "./supportProfile";
@@ -9,14 +10,18 @@ import type { Quad } from "./types";
 const WALL = 0.8;
 const BODY = 0.15;
 const DOOR = 0.45;
-const SIZE = { width: 400, height: 300 } as const;
-/** Cabinet body and its four doors (two rows of two), as [left, top, right, bottom] in pixels. */
-const BODY_BOX = [40, 30, 360, 270] as const;
+/** Within the app's working sizes (600 px and up). */
+const SIZE = { width: 800, height: 600 } as const;
+/**
+ * Cabinet body and its four doors (two rows of two), as [left, top, right, bottom] in pixels. Frame and joints are 12 px
+ * on a 640 px body, the proportion of a real 22 mm post on a 1200 mm cabinet.
+ */
+const BODY_BOX = [80, 60, 720, 540] as const;
 const DOORS = [
-  [50, 40, 196, 146],
-  [204, 40, 350, 146],
-  [50, 154, 196, 260],
-  [204, 154, 350, 260],
+  [92, 72, 394, 294],
+  [406, 72, 708, 294],
+  [92, 306, 394, 528],
+  [406, 306, 708, 528],
 ] as const;
 const EDGE_SETTINGS = { blurSigma: 1, sensitivity: 70, thickness: 0 } as const;
 
@@ -57,6 +62,19 @@ describe("rectify", () => {
     expect(out.image.width).toBe(SIZE.width);
     const probe = 120 * SIZE.width + 100;
     expect(out.image.pixels[probe]).toBeCloseTo(image.pixels[probe] ?? 0);
+  });
+});
+
+describe("axisRuns", () => {
+  it("keeps a line whole on an image so small that the scaled gap is under a pixel", () => {
+    const size = { width: 60, height: 20 } as const;
+    const row = 10;
+    const smallScale = 0.2;
+    const pixelsOf = (f: (y: number) => number): ReadonlyArray<number> => Array.from({ length: size.width * size.height }, (_, i) => f(Math.floor(i / size.width)));
+    const image: GrayImage = { ...size, pixels: Float32Array.from(pixelsOf((y) => (y < row ? BODY : WALL))) };
+    const edges: EdgeMask = { ...size, pixels: Uint8Array.from(pixelsOf((y) => (y === row ? 1 : 0))) };
+    const inner = size.width - 2;
+    expect(axisRuns(edges, image, wholePhoto(size), "horizontal", smallScale)).toEqual([{ at: row, from: 1, to: inner, weight: inner }]);
   });
 });
 
