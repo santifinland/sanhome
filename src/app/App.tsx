@@ -1,6 +1,27 @@
+import { useEffect, useState } from "react";
 import { LineArtTool } from "../features/lineart/ui/LineArtTool";
+import { MenuTool } from "../features/menu/ui/MenuTool";
+import styles from "./App.module.css";
+import { TOOLS, toolFromHash, type ToolId } from "./tools";
 
-/** The shell: one tool today; a router goes here when the second tool arrives. */
+/** The shell: a tab per tool, chosen by the URL hash. */
 export function App() {
-  return <LineArtTool />;
+  const [tool, setTool] = useState<ToolId>(() => toolFromHash(window.location.hash));
+  useEffect(() => {
+    const onHash = (): void => setTool(toolFromHash(window.location.hash));
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+  return (
+    <>
+      <nav className={styles.tabs}>
+        {TOOLS.map((t) => (
+          <a key={t.id} href={t.hash} aria-current={t.id === tool ? "page" : undefined}>
+            {t.label}
+          </a>
+        ))}
+      </nav>
+      {tool === "menu" ? <MenuTool /> : <LineArtTool />}
+    </>
+  );
 }
